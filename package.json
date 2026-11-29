@@ -1,0 +1,26 @@
+{
+  "name": "votexa-online-voting-system",
+  "version": "3.0.0",
+  "description": "VOTEXA Online College & Campus Election Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node database/seed-demo.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-session": "^1.18.2",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.3",
+    "nodemailer": "^7.0.6",
+    "pdf-parse": "^1.1.1",
+    "pdfkit": "^0.17.2",
+    "twilio": "^5.10.6",
+    "web-push": "3.6.7",
+    "xlsx": "^0.18.5"
+  }
+}
