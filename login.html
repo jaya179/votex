@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0B1736">
+  <title>VOTEXA — Voter Login</title>
+  <link rel="icon" href="/assets/votexa-logo.png">
+  <link rel="stylesheet" href="/voter/styles.css">
+</head>
+<body class="voter-auth-page">
+  <div class="auth-ambient auth-ambient-a"></div>
+  <div class="auth-ambient auth-ambient-b"></div>
+  <div class="auth-grid-lines"></div>
+
+  <main class="voter-login-shell">
+    <section class="voter-login-brand">
+      <a class="auth-logo-link" href="/">
+        <img src="/assets/votexa-logo.png" alt="VOTEXA" class="auth-logo-wide">
+      </a>
+      <div class="auth-kicker">CAMPUS VOTING PORTAL</div>
+      <h1>Your Vote.<br><span>Your Power.</span></h1>
+      <p class="auth-copy">Secure access to your college elections, event polls and campus voting.</p>
+
+      <div class="voting-visual" aria-hidden="true">
+        <div class="visual-orbit orbit-1"></div>
+        <div class="visual-orbit orbit-2"></div>
+        <div class="campus-card">
+          <div class="campus-card-top"><span class="tiny-shield">✓</span><b>DIGITAL BALLOT</b><span class="tiny-live">LIVE</span></div>
+          <div class="ballot-row"><span class="avatar-dot"></span><span class="bar long"></span><span class="select-box"></span></div>
+          <div class="ballot-row"><span class="avatar-dot"></span><span class="bar medium"></span><span class="select-box selected">✓</span></div>
+          <div class="ballot-row"><span class="avatar-dot"></span><span class="bar short"></span><span class="select-box"></span></div>
+          <div class="secure-shield"><span>✓</span></div>
+        </div>
+        <div class="campus-building">
+          <div class="building-roof"></div>
+          <div class="building-body"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-item"><b>✓</b><div><strong>Secure</strong><small>Your data is protected.</small></div></div>
+        <div class="trust-item"><b>◈</b><div><strong>Private</strong><small>Anonymous vote choices.</small></div></div>
+        <div class="trust-item"><b>◇</b><div><strong>Transparent</strong><small>Clear election status.</small></div></div>
+        <div class="trust-item"><b>★</b><div><strong>Reliable</strong><small>Built for campus voting.</small></div></div>
+      </div>
+    </section>
+
+    <section class="voter-login-panel">
+      <form id="voterLoginForm" class="voter-login-card" novalidate>
+        <div class="login-card-icon"><span>✓</span></div>
+        <h2>Voter Login</h2>
+        <p class="login-subtitle">Sign in to participate in your election.</p>
+
+        <div class="form-field">
+          <label for="institutionId">College / Institution</label>
+          <div class="select-wrap"><span class="field-icon">⌂</span><select id="institutionId" required><option value="">Search your college / institution</option></select></div>
+        </div>
+
+        <div class="form-field">
+          <label for="department">Department / Course</label>
+          <div class="select-wrap"><span class="field-icon">▰</span><select id="department" required disabled><option value="">Select your department / course</option></select></div>
+        </div>
+
+        <div class="form-field">
+          <label for="electionId">Election / Event <span class="muted-inline">(From Shared Link)</span></label>
+          <div class="shared-election"><span class="field-icon">▣</span><span id="electionName">Select an election</span><span id="electionLock" class="election-ok">✓</span></div>
+          <input type="hidden" id="electionId">
+          <small id="sharedHint" class="field-hint"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="identifier">Voter ID / Roll Number / Name</label>
+          <div class="input-wrap"><span class="field-icon">♙</span><input id="identifier" required autocomplete="username" placeholder="Enter your Voter ID / Roll Number / Name"></div>
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+          <div class="input-wrap"><span class="field-icon">▣</span><input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password"><button type="button" class="field-toggle" id="togglePassword" aria-label="Show password">◉</button></div>
+        </div>
+
+        <div class="form-meta"><a href="#" id="forgotPassword">Forgot Password?</a></div>
+
+        <div id="loginMessage" class="auth-message" role="alert" aria-live="polite"></div>
+
+        <button class="auth-submit" id="loginBtn" type="submit"><span>▣</span><b>LOGIN</b><i></i></button>
+
+        <div class="auth-divider"><span>or</span></div>
+        <a class="back-home" href="/"><span>←</span><b>Back to Home</b></a>
+        <p class="credentials-hint">ⓘ Use the credentials provided by your college administrator.</p>
+      </form>
+
+      <div class="auth-alerts" aria-live="polite">
+        <div class="state-card state-error"><span>×</span><div><strong>Invalid Credentials</strong><p>The Voter ID or password you entered is incorrect.</p></div></div>
+        <div class="state-card state-warning"><span>○</span><div><strong>Account Inactive</strong><p>Your account is inactive. Please contact your college administrator.</p></div></div>
+        <div class="state-card state-suspended"><span>−</span><div><strong>Account Suspended</strong><p>Your account has been suspended. Please contact the administrator.</p></div></div>
+        <div class="state-card state-info"><span>i</span><div><strong>Not Eligible</strong><p>You are not eligible to vote in this election.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <div id="recoveryModal" class="modal-overlay" hidden>
+    <div class="modal-card recovery-card">
+      <button class="modal-close" id="closeRecovery" type="button">×</button>
+      <div class="login-card-icon small"><span>⌁</span></div>
+      <h3>Reset voter password</h3>
+      <p class="muted">Verify your registered email or mobile number.</p>
+      <div class="form-field"><label for="recoverIdentifier">Voter ID / Roll Number / Name</label><input id="recoverIdentifier"></div>
+      <div class="form-field"><label for="recoverContact">Registered Email / Mobile</label><input id="recoverContact"></div>
+      <div class="form-field"><label for="recoverPassword">New Password</label><input id="recoverPassword" type="password"></div>
+      <div class="form-field"><label for="recoverConfirm">Confirm Password</label><input id="recoverConfirm" type="password"></div>
+      <button class="auth-submit" id="recoverBtn" type="button"><b>RESET PASSWORD</b><i></i></button>
+      <div id="recoverMessage" class="auth-message"></div>
+    </div>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const sharedToken = new URLSearchParams(location.search).get('token');
+let sharedElection = null;
+let institutionLoaded = false;
+
+function showMessage(text, type='error') {
+  const el = $('loginMessage');
+  el.textContent = text || '';
+  el.className = `auth-message ${type}`;
+  if (text) $('voterLoginForm').classList.toggle('shake', type === 'error');
+  setTimeout(() => $('voterLoginForm').classList.remove('shake'), 550);
+}
+
+async function api(url, options={}) {
+  const response = await fetch(url, { credentials: 'include', ...options });
+  const text = await response.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; } catch { data = { error: text }; }
+  if (!response.ok) throw new Error(data.error || data.message || `Request failed (${response.status})`);
+  return data;
+}
+
+function addOption(select, value, label) {
+  const opt = document.createElement('option'); opt.value = value; opt.textContent = label; select.appendChild(opt);
+}
+
+async function loadInstitutions() {
+  const data = await api('/api/public/institutions');
+  $('institutionId').innerHTML = '<option value="">Search your college / institution</option>';
+  data.institutions.forEach(i => addOption($('institutionId'), i.id, i.name));
+  institutionLoaded = true;
+}
+
+async function loadDepartments(instId) {
+  const select = $('department');
+  select.innerHTML = '<option value="">Select your department / course</option>';
+  select.disabled = !instId;
+  if (!instId) return;
+  const data = await api(`/api/public/departments?institutionId=${encodeURIComponent(instId)}`);
+  data.departments.forEach(d => addOption(select, d.department, d.department));
+  select.disabled = false;
+}
+
+async function loadElections(instId) {
+  if (sharedElection) return;
+  $('electionName').textContent = 'Select an election';
+  $('electionLock').style.display = 'none';
+  if (!instId) return;
+  const data = await api(`/api/public/elections?institutionId=${encodeURIComponent(instId)}`);
+  const list = data.elections || [];
+  if (!list.length) { $('electionName').textContent = 'No elections available'; return; }
+  const first = list[0];
+  sharedElection = first;
+  $('electionId').value = first.id;
+  $('electionName').textContent = first.name;
+  $('electionLock').style.display = 'inline-grid';
+  $('sharedHint').textContent = 'The active election is selected automatically for this login.';
+}
+
+async function resolveSharedLink() {
+  if (!sharedToken) return;
+  try {
+    const data = await api(`/api/election/${encodeURIComponent(sharedToken)}`);
+    sharedElection = data.election;
+    $('institutionId').value = String(sharedElection.institution_id);
+    $('institutionId').disabled = true;
+    await loadDepartments(sharedElection.institution_id);
+    $('electionId').value = sharedElection.id;
+    $('electionName').textContent = sharedElection.name;
+    $('electionLock').style.display = 'inline-grid';
+    $('sharedHint').textContent = 'Election selected from the shared link. You cannot change the election.';
+  } catch (err) {
+    showMessage('This election link is invalid or disabled.', 'error');
+  }
+}
+
+$('institutionId').addEventListener('change', async () => {
+  try { await loadDepartments($('institutionId').value); await loadElections($('institutionId').value); }
+  catch (e) { showMessage(e.message); }
+});
+$('togglePassword').addEventListener('click', () => {
+  const input = $('password'); const visible = input.type === 'text'; input.type = visible ? 'password' : 'text'; $('togglePassword').textContent = visible ? '◉' : '◌';
+});
+
+$('voterLoginForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  showMessage('');
+  const btn = $('loginBtn');
+  const institutionId = $('institutionId').value;
+  const department = $('department').value.trim();
+  const electionId = $('electionId').value;
+  const identifier = $('identifier').value.trim();
+  const password = $('password').value;
+  if (!institutionId || !department || !electionId || !identifier || !password) { showMessage('Please complete all login fields.'); return; }
+  btn.disabled = true; btn.classList.add('loading');
+  try {
+    const data = await api('/api/auth/voter/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({institutionId, department, electionId, identifier, password}) });
+    sessionStorage.setItem('votexaActiveElection', JSON.stringify(data.election));
+    if (data.voter?.password_change_required) location.href = '/#' + '/voter/profile';
+    else location.href = '/#' + '/voter/dashboard';
+  } catch (err) { showMessage(err.message); }
+  finally { btn.disabled = false; btn.classList.remove('loading'); }
+});
+
+$('forgotPassword').addEventListener('click', (e) => { e.preventDefault(); $('recoveryModal').hidden = false; $('recoverIdentifier').focus(); });
+$('closeRecovery').addEventListener('click', () => $('recoveryModal').hidden = true);
+$('recoverBtn').addEventListener('click', async () => {
+  const btn = $('recoverBtn'); const message = $('recoverMessage'); message.textContent = '';
+  btn.disabled = true; btn.classList.add('loading');
+  try {
+    await api('/api/auth/voter/recover', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ identifier:$('recoverIdentifier').value.trim(), contact:$('recoverContact').value.trim(), newPassword:$('recoverPassword').value, confirmPassword:$('recoverConfirm').value }) });
+    message.textContent = 'Password updated successfully. You can now log in.'; message.className='auth-message success';
+  } catch(err) { message.textContent = err.message; message.className='auth-message error'; }
+  finally { btn.disabled=false; btn.classList.remove('loading'); }
+});
+
+(async()=>{
+  try { await loadInstitutions(); await resolveSharedLink(); if (!sharedElection && $('institutionId').value) await loadElections($('institutionId').value); }
+  catch(err) { showMessage(err.message); }
+})();
+</script>
+</body>
+</html>

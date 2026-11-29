@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VOTEXA — Voter Flow Preview</title>
+  <link rel="stylesheet" href="flow-preview.css">
+</head>
+<body>
+  <div class="preview-wrap">
+    <header class="preview-head">
+      <div class="head-brand">
+        <img src="../assets/votexa-logo.png" alt="VOTEXA logo">
+        <div>
+          <h1>VOTEXA <span>VOTER FLOW</span></h1>
+          <p>Peaceful. Secure. Transparent.</p>
+        </div>
+      </div>
+      <div class="head-note">
+        <span class="shield">♧</span>
+        <div><strong>Your Vote, Your Voice</strong><small>Every vote counts. Every voice matters.</small></div>
+      </div>
+    </header>
+
+    <main class="flow-grid">
+      <section class="screen-card splash-card">
+        <div class="screen-title">1. SPLASH SCREEN</div>
+        <div class="screen-body splash-body">
+          <img class="large-logo" src="../assets/votexa-logo.png" alt="VOTEXA">
+          <p class="splash-tag">A secure and transparent<br>voting experience.</p>
+          <div class="loading"><span></span></div>
+          <div class="tiny">◌ Loading...</div>
+        </div>
+      </section>
+
+      <section class="screen-card">
+        <div class="screen-title">2. LOGIN SCREEN</div>
+        <div class="screen-body login-body">
+          <div class="login-lock">✓</div>
+          <h2>Welcome Back!</h2>
+          <p>Login to continue voting</p>
+          <label>Voter ID / Roll Number</label>
+          <div class="input fake">rock26</div>
+          <label>Password</label>
+          <div class="input fake">••••••••</div>
+          <button class="primary" onclick="location.href='login.html'">Login</button>
+          <div class="safe">Secure <i>•</i> Transparent <i>•</i> Trusted</div>
+        </div>
+      </section>
+
+      <section class="screen-card dashboard-card">
+        <div class="screen-title">3. DASHBOARD</div>
+        <div class="screen-body app-screen">
+          <aside class="mini-side">
+            <img src="../assets/votexa-logo.png" alt="logo">
+            <a class="active">⌂ <span>Dashboard</span></a>
+            <a href="#positions">▣ <span>My Election</span></a>
+            <a href="#candidates">♙ <span>Candidates</span></a>
+            <a href="#myvote">✓ <span>My Vote</span></a>
+            <a href="#profile">◉ <span>Profile</span></a>
+            <div class="line"></div>
+            <a href="#">↪ <span>Logout</span></a>
+          </aside>
+          <div class="dash-main">
+            <div class="dash-top"><div><h3>Hello, Rock Vincent 👋</h3><small>Welcome to your voter dashboard</small></div><div class="avatar">RV</div></div>
+            <div class="dash-hero">
+              <div class="status-box"><span>Election Status <b>Active</b></span><strong>Students Council Election 2026</strong><small>Ends in</small><div class="timer">02 : 15 : 40</div><div class="timer-label">Hrs &nbsp;&nbsp; Mins &nbsp;&nbsp; Secs</div></div>
+              <div class="vote-box">✓<div>VOTE</div></div>
+            </div>
+            <div class="dash-actions">
+              <div class="action"><span>♙</span><b>Candidates</b><small>View Candidates</small></div>
+              <div class="action"><span>✓</span><b>Vote Now</b><small>Cast Your Vote</small></div>
+              <div class="action"><span>◉</span><b>My Profile</b><small>View Profile</small></div>
+              <div class="action"><span>↪</span><b>Logout</b><small>Sign Out</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen-card" id="positions">
+        <div class="screen-title">4. ELECTION POSITIONS</div>
+        <div class="screen-body list-body">
+          <div class="page-head"><b>Election Positions</b><small>Choose a position to vote</small></div>
+          <div class="position-row"><div><span class="round-icon">★</span><b>President</b><small>Vote for 1 Candidate</small></div><button class="small-btn">View</button></div>
+          <div class="position-row"><div><span class="round-icon">▤</span><b>Vice President</b><small>Vote for 1 Candidate</small></div><button class="small-btn">View</button></div>
+          <div class="position-row"><div><span class="round-icon">▤</span><b>General Secretary</b><small>Vote for 1 Candidate</small></div><button class="small-btn">View</button></div>
+          <div class="position-row"><div><span class="round-icon">▤</span><b>Joint Secretary</b><small>Vote for 1 Candidate</small></div><button class="small-btn">View</button></div>
+          <div class="note">ⓘ You can vote only once in each position.</div>
+        </div>
+      </section>
+
+      <section class="screen-card" id="candidates">
+        <div class="screen-title">5. CANDIDATES LIST</div>
+        <div class="screen-body list-body">
+          <div class="page-head"><b>President</b><small>Choose your preferred candidate</small></div>
+          <div class="candidate-row"><span class="person">AJ</span><div><b>Alex Johnson</b><small>Unity • Progress • Excellence</small></div><button class="small-btn" onclick="location.href='candidates.html'">View</button></div>
+          <div class="candidate-row"><span class="person woman">MG</span><div><b>Maria Garcia</b><small>Together • Stronger • Better</small></div><button class="small-btn">View</button></div>
+          <div class="candidate-row"><span class="person blue">DL</span><div><b>Daniel Lee</b><small>Leadership • Service • Integrity</small></div><button class="small-btn">View</button></div>
+          <div class="candidate-row"><span class="person woman2">SM</span><div><b>Sophia Martinez</b><small>For Students • For Future</small></div><button class="small-btn">View</button></div>
+          <div class="note">⌁ Tap on a candidate to view details.</div>
+        </div>
+      </section>
+
+      <section class="screen-card">
+        <div class="screen-title">6. CANDIDATE DETAILS</div>
+        <div class="screen-body details-body">
+          <div class="detail-top"><span class="portrait big">AJ</span><div><h3>Alex Johnson</h3><span class="tag">For President</span><p>Unity • Progress • Excellence</p></div></div>
+          <div class="detail-box"><div>▣ <span>Department</span><strong>BCA</strong></div><div>✉ <span>Party / Group</span><strong>United Students Alliance</strong></div><div>✦ <span>Slogan</span><strong>Stronger Leadership, Better Tomorrow</strong></div><div>▤ <span>Manifesto</span><strong>I will work for transparency, student empowerment and a better campus for everyone.</strong></div></div>
+          <button class="primary">Select this Candidate</button>
+        </div>
+      </section>
+
+      <section class="screen-card">
+        <div class="screen-title">7. CONFIRM VOTE</div>
+        <div class="screen-body confirm-body">
+          <h2>Confirm Your Vote</h2><p>Please confirm your selected candidate</p>
+          <div class="selected"><span class="portrait">AJ</span><div><b>Alex Johnson</b><small>For President</small></div></div>
+          <div class="quote">“ Every vote is a step towards a better future. ”</div>
+          <div class="dual"><button class="secondary">Cancel</button><button class="primary">Confirm Vote</button></div>
+        </div>
+      </section>
+
+      <section class="screen-card success-card">
+        <div class="screen-title">8. VOTE SUCCESS</div>
+        <div class="screen-body success-body">
+          <div class="success-ring">✓</div>
+          <h2>Vote Cast Successfully!</h2><p>Thank you for voting.<br>Your vote has been recorded.</p>
+          <button class="primary" onclick="location.href='dashboard.html'">Back to Dashboard</button>
+          <div class="dove">⌁⌁</div>
+        </div>
+      </section>
+
+      <section class="screen-card" id="profile">
+        <div class="screen-title">9. MY PROFILE</div>
+        <div class="screen-body profile-body">
+          <div class="profile-side"><img src="../assets/votexa-logo.png" alt="logo"><div class="mini-nav"><a class="active">⌂ Dashboard</a><a href="#positions">▣ My Election</a><a href="#candidates">♙ Candidates</a><a>✓ My Vote</a><a class="active2">◉ Profile</a><a>↪ Logout</a></div></div>
+          <div class="profile-content"><div class="profile-head"><span class="portrait big">RV</span><h3>My Profile</h3><p>Rock Vincent</p><span class="verified">✓ Verified Voter</span></div><div class="profile-list"><div>◉ <span>Voter ID</span><b>rock26</b></div><div>♙ <span>Full Name</span><b>Rock Vincent</b></div><div>▣ <span>Department</span><b>BCA</b></div><div>✉ <span>Email</span><b>rock26@gmail.com</b></div><div>● <span>Status</span><b class="green">Eligible</b></div></div><button class="primary">Edit Profile</button></div>
+        </div>
+      </section>
+
+      <section class="screen-card">
+        <div class="screen-title">10. CHANGE PASSWORD</div>
+        <div class="screen-body password-body">
+          <h2>Change Password</h2><p>Update your password</p>
+          <label>Current Password</label><div class="input fake">Enter current password &nbsp; ◉</div>
+          <label>New Password</label><div class="input fake">Enter new password &nbsp; ◉</div>
+          <label>Confirm New Password</label><div class="input fake">Confirm new password &nbsp; ◉</div>
+          <button class="primary">Update Password</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="preview-footer">
+      <div class="foot-card"><b>Demo Voter Credentials</b><span>Voter ID: rock26 &nbsp; | &nbsp; Password: 123456</span></div>
+      <div class="foot-card"><b>Highlights</b><span>✓ Secure Login &nbsp; ✓ One Voter - One Vote &nbsp; ✓ Fully Responsive &nbsp; ✓ Peaceful & Modern UI &nbsp; ✓ Animated Experience</span></div>
+      <div class="foot-card"><b>Tech Stack</b><span>HTML5 &nbsp; CSS3 &nbsp; JavaScript &nbsp; Node.js &nbsp; Express &nbsp; MySQL</span></div>
+    </footer>
+  </div>
+</body>
+</html>
