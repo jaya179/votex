@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOTEXA — Audit Logs</title><link rel="stylesheet" href="/admin/styles.css"></head>
+<body><div class="admin-shell"><aside class="sidebar" id="sidebar"></aside><main class="content"><header class="topbar"><div><p class="eyebrow">VOTEXA ADMIN PORTAL</p><h1>Audit Logs</h1><p class="muted">Review voter profile changes and admin actions.</p></div><div id="topActions" class="actions"></div></header>
+<div class="card"><p class="muted">Use Voter Management → View History for detailed voter audit records.</p><a class="btn" style="margin-top:14px" href="/admin/voters.html">Open Voter Management →</a></div>
+</main></div><div id="modal" class="modal"></div><script src="/admin/app.js"></script><script>
+(async()=>{try{await requireAdmin();renderSidebar('Audit Logs')}catch(e){}})();
+</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOTEXA — Active Elections</title><link rel="stylesheet" href="/admin/styles.css"></head>
+<body><div class="admin-shell"><aside class="sidebar" id="sidebar"></aside><main class="content"><header class="topbar"><div><p class="eyebrow">VOTEXA ADMIN PORTAL</p><h1>Active Elections</h1><p class="muted">Monitor published elections and share their links.</p></div><div id="topActions" class="actions"></div></header>
+<div id="wrap" class="grid grid-3"></div>
+</main></div><div id="modal" class="modal"></div><script src="/admin/app.js"></script><script>
+(async()=>{try{await requireAdmin();renderSidebar('Active Elections');loadActive()}catch(e){}})();
+async function loadActive(){const d=await api('/api/admin/elections');const active=d.elections.filter(x=>['Active','Upcoming','Paused'].includes(x.status));document.getElementById('wrap').innerHTML=active.map(e=>`<div class="card fade"><div class="label">${esc(e.status)}</div><h2 style="margin:6px 0">${esc(e.name)}</h2><p class="muted">${esc(e.description||'')}</p><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px"><div><div class="label">Eligible</div><strong>${e.eligible_voters}</strong></div><div><div class="label">Votes</div><strong>${e.vote_count}</strong></div></div><a class="btn" style="margin-top:15px" href="/admin/election.html?id=${e.id}">Manage →</a></div>`).join('')||'<div class="card">No active elections.</div>'}
+</script></body></html>

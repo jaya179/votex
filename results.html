@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOTEXA — Results</title><link rel="stylesheet" href="/admin/styles.css"></head>
+<body><div class="admin-shell"><aside class="sidebar" id="sidebar"></aside><main class="content"><header class="topbar"><div><p class="eyebrow">VOTEXA ADMIN PORTAL</p><h1>Results Dashboard</h1><p class="muted">View position-wise results from recorded votes.</p></div><div id="topActions" class="actions"></div></header>
+<div class="card"><div id="wrap"></div></div>
+</main></div><div id="modal" class="modal"></div><script src="/admin/app.js"></script><script>
+(async()=>{try{await requireAdmin();renderSidebar('Results');const d=await api('/api/admin/elections');document.getElementById('wrap').innerHTML=d.elections.map(e=>`<div class="card" style="margin-top:12px"><h2>${esc(e.name)}</h2><p class="muted">${esc(e.status)}</p><a class="btn" href="/admin/election.html?id=${e.id}">Open Election →</a></div>`).join('')}catch(e){}})();
+</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1736"><title>VOTEXA — First-Time Setup</title><link rel="icon" href="/assets/votexa-logo.png"><link rel="stylesheet" href="/admin/styles.css"></head>
+<body>
+<div class="auth-page"><form id="setupForm" class="auth-card" style="width:min(760px,100%)" novalidate>
+  <div class="auth-brand"><img src="/assets/votexa-logo.png" class="auth-logo" alt="VOTEXA"><div class="eyebrow">FIRST-TIME ADMIN SETUP</div><h1>Create Primary Admin</h1><p>Create the first administrator account for this college. This page is unavailable once a Primary Admin exists.</p></div>
+  <div class="form-grid">
+    <div class="field full"><label>College / Institution Name *</label><input name="collegeName" required autocomplete="organization"></div>
+    <div class="field"><label>Full Name *</label><input name="fullName" required autocomplete="name"></div>
+    <div class="field"><label>Username *</label><input name="username" required autocomplete="username"></div>
+    <div class="field"><label>Email *</label><input name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label>Phone *</label><input name="phone" autocomplete="tel" required></div>
+    <div class="field"><label>Department / Office</label><input name="department"></div>
+    <div class="field"><label>Password *</label><input name="password" type="password" required autocomplete="new-password"></div>
+    <div class="field"><label>Confirm Password *</label><input name="confirmPassword" type="password" required autocomplete="new-password"></div>
+    <div class="field"><label>4-digit Security PIN *</label><input name="securityPin" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="1234" required></div>
+  </div>
+  <div class="notice" style="margin-top:16px"><strong>Password security:</strong> use 8+ characters with uppercase, lowercase, number and special character.</div>
+  <div id="msg" style="min-height:20px;margin-top:12px"></div>
+  <div class="actions" style="margin-top:16px"><a class="btn secondary" href="/admin/login.html">Back</a><button class="btn" type="submit">Create Primary Admin</button></div>
+</form></div>
+<script src="/admin/app.js"></script>
+<script>
+const form=document.getElementById('setupForm');const msg=document.getElementById('msg');
+form.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='';const data=Object.fromEntries(new FormData(form));if(!/^\d{4}$/.test(data.securityPin)){msg.textContent='Security PIN must contain exactly 4 digits.';msg.className='danger-text';return}const btn=form.querySelector('button');btn.disabled=true;btn.textContent='Creating…';try{await api('/api/auth/admin/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({collegeName:data.collegeName,fullName:data.fullName,username:data.username,email:data.email,phone:data.phone,department:data.department,password:data.password,confirmPassword:data.confirmPassword,securityPin:data.securityPin})});msg.textContent='Primary Admin created successfully. Redirecting to login…';msg.className='success';setTimeout(()=>location.href='/admin/login.html',700)}catch(err){msg.textContent=err.message;msg.className='danger-text';btn.disabled=false;btn.textContent='Create Primary Admin'}});
+</script>
+</body></html>

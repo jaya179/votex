@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOTEXA — Reports</title><link rel="stylesheet" href="/admin/styles.css"></head>
+<body><div class="admin-shell"><aside class="sidebar" id="sidebar"></aside><main class="content"><header class="topbar"><div><p class="eyebrow">VOTEXA ADMIN PORTAL</p><h1>Reports</h1><p class="muted">High-level statistics for election administration.</p></div><div id="topActions" class="actions"></div></header>
+<div class="grid grid-4"><div class="card"><div class="label">Total Elections</div><div class="stat-value" id="e">—</div></div><div class="card"><div class="label">Total Voters</div><div class="stat-value" id="v">—</div></div><div class="card"><div class="label">Suspended Voters</div><div class="stat-value" id="s">—</div></div><div class="card"><div class="label">Votes Cast</div><div class="stat-value" id="x">—</div></div></div>
+</main></div><div id="modal" class="modal"></div><script src="/admin/app.js"></script><script>
+(async()=>{try{await requireAdmin();renderSidebar('Reports');const e=await api('/api/admin/elections'),v=await api('/api/admin/voters');document.getElementById('e').textContent=e.elections.length;document.getElementById('v').textContent=v.voters.length;document.getElementById('s').textContent=v.voters.filter(x=>x.status==='Suspended').length;document.getElementById('x').textContent=e.elections.reduce((n,x)=>n+Number(x.vote_count||0),0)}catch(e){}})();
+</script></body></html>
